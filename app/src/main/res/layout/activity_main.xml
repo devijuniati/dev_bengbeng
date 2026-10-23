@@ -120,6 +120,19 @@
                 app:cornerRadius="12dp"
                 android:layout_marginTop="16dp" />
 
+            <!-- Tombol Register With Gmail (Soal 1) -->
+            <Button
+                android:id="@+id/btnRegisterWithGmail"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="REGISTER WITH GMAIL"
+                android:backgroundTint="@color/primary_green"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp"
+                android:layout_marginTop="8dp" />
+
             <!-- Tombol Profil Developer -->
             <Button
                 android:id="@+id/btnProfile"
