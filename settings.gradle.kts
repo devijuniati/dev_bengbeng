@@ -19,6 +19,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven { url = java.net.URI("https://jitpack.io") } // <-- Tambahan wajib untuk MPAndroidChart
     }
 }
 

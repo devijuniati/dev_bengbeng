@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#EFEFEF">
+    android:background="#F5F7F8">
 
     <!-- Toolbar Utama Home -->
     <androidx.appcompat.widget.Toolbar
@@ -18,6 +18,7 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:fillViewport="true"
         android:padding="16dp">
 
         <LinearLayout
@@ -25,11 +26,12 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Card Harga TBS -->
+            <!-- Card Info Harga TBS -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="12dp"
+                android:layout_marginBottom="20dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="#FCE4EC">
 
@@ -37,14 +39,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Harga TBS Hari Ini"
                         android:textColor="#E91E63"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -52,45 +54,151 @@
                         android:layout_height="wrap_content"
                         android:text="Rp 2.850 / kg"
                         android:textColor="#1B5E20"
-                        android:textSize="22sp"
+                        android:textSize="26sp"
                         android:textStyle="bold"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Tombol Menu 1 -->
-            <Button
-                android:id="@+id/btnFormulir"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="16dp"
-                android:text="Formulir Kegiatan Harian"
-                android:textColor="#333333"
-                android:backgroundTint="@color/white"
-                app:cornerRadius="8dp" />
-
-            <!-- Tombol Menu 2 -->
-            <Button
-                android:id="@+id/btnRiwayat"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="10dp"
-                android:text="Riwayat Kegiatan Kebun"
-                android:textColor="#333333"
-                android:backgroundTint="@color/white"
-                app:cornerRadius="8dp" />
-
-            <!-- Tombol Ke Web Edukasi -->
-            <Button
-                android:id="@+id/btnWebEdukasi"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="16dp"
-                android:text="Info &amp; Edukasi Kelapa Sawit (Web)"
-                android:textColor="@color/white"
-                android:backgroundTint="#E91E63"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Menu Utama"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                app:cornerRadius="8dp" />
+                android:textColor="#333333"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Baris Grid 1: Formulir & Riwayat -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#E8F5E9">
+
+                    <Button
+                        android:id="@+id/btnFormulir"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="FORMULIR\nKEGIATAN"
+                        android:textColor="#1B5E20"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:backgroundTint="#E8F5E9"
+                        style="@style/Widget.MaterialComponents.Button.TextButton" />
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#E3F2FD">
+
+                    <Button
+                        android:id="@+id/btnRiwayat"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="RIWAYAT\nKEBUN"
+                        android:textColor="#1565C0"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:backgroundTint="#E3F2FD"
+                        style="@style/Widget.MaterialComponents.Button.TextButton" />
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <!-- Baris Grid 2: Kalender & Edukasi Sawit -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#FFF3E0">
+
+                    <Button
+                        android:id="@+id/btnKalender"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="KALENDER"
+                        android:textColor="#E65100"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:backgroundTint="#FFF3E0"
+                        style="@style/Widget.MaterialComponents.Button.TextButton" />
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#FCE4EC">
+
+                    <Button
+                        android:id="@+id/btnWebEdukasi"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="INFO &amp;\nEDUKASI SAWIT"
+                        android:textColor="#C2185B"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:backgroundTint="#FCE4EC"
+                        style="@style/Widget.MaterialComponents.Button.TextButton" />
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <!-- Card Clickable: Grafik Hasil Panen (Tema Hijau SawitMON) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardGrafikPanen"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginBottom="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#1B5E20">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📊 GRAFIK HASIL PANEN"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
     </ScrollView>

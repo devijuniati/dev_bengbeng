@@ -5,6 +5,7 @@
     android:orientation="vertical"
     android:background="#F5F5F5">
 
+    <!-- Header Toolbar Form Perawatan -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -25,6 +26,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <!-- 1. Tanggal Laporan (Otomatis & DatePicker) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -37,8 +39,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:hint="24 Oktober 2026" />
+                android:clickable="true"
+                android:focusable="false"
+                android:hint="Pilih Tanggal"
+                android:textColor="#000000"
+                android:textColorHint="#616161" />
 
+            <!-- 2. Jenis Pupuk / Bahan -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -51,8 +58,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:hint="Pupuk NPK Granul Sawit" />
+                android:hint="Pupuk NPK Granul Sawit"
+                android:textColor="#000000"
+                android:textColorHint="#616161" />
 
+            <!-- 3. Dosis Pupuk -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -65,9 +75,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                android:hint="500 Kg"
                 android:inputType="number"
-                android:hint="500 Kg" />
+                android:textColor="#000000"
+                android:textColorHint="#616161" />
 
+            <!-- 4. Hasil Panen (Dihubungkan ke Grafik Panen) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HASIL PANEN (TON)"
+                android:textColor="#1B5E20"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etHasilPanen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:hint="Contoh: 1.2"
+                android:inputType="numberDecimal"
+                android:textColor="#000000"
+                android:textColorHint="#616161" />
+
+            <!-- 5. Catatan Lapangan -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -81,8 +112,11 @@
                 android:layout_height="100dp"
                 android:layout_marginBottom="24dp"
                 android:gravity="top"
-                android:hint="Kondisi lahan basah, pemupukan lancar..." />
+                android:hint="Kondisi lahan basah, pemupukan lancar..."
+                android:textColor="#000000"
+                android:textColorHint="#616161" />
 
+            <!-- Tombol Simpan -->
             <Button
                 android:id="@+id/btnSimpan"
                 android:layout_width="match_parent"
