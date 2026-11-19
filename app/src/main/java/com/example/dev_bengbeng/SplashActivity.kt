@@ -20,12 +20,12 @@ class SplashActivity : AppCompatActivity() {
             val isLogin = sharedPref.getBoolean("isLogin", false)
 
             if (isLogin) {
-                // Jika sudah login -> Ke HomeActivity / MainActivity
+                // Jika sudah login -> Ke HomeActivity
                 val intent = Intent(this, HomeActivity::class.java)
                 startActivity(intent)
             } else {
-                // Jika belum login -> Ke Halaman Login (MainActivity)
-                val intent = Intent(this, MainActivity::class.java)
+                // Jika belum login -> Ke Halaman Onboarding dulu
+                val intent = Intent(this, OnboardingActivity::class.java)
                 startActivity(intent)
             }
             finish() // Tutup SplashActivity agar tidak bisa di-back

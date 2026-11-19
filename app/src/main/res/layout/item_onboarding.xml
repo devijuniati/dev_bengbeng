@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        android:id="@+id/tvIconOnboard"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:background="@drawable/bg_card_tbs"
+        android:gravity="center"
+        android:text="🌴"
+        android:textSize="52sp"
+        android:layout_marginBottom="28dp" />
+
+    <TextView
+        android:id="@+id/tvJudulOnboard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Pantau Kebun Sawit Mudah"
+        android:textColor="#1B5E20"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvDeskripsiOnboard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:text="Catat pemupukan, perawatan lahan, dan jadwal kegiatan kebun dalam satu aplikasi."
+        android:textColor="#555555"
+        android:textSize="15sp" />
+
+</LinearLayout>

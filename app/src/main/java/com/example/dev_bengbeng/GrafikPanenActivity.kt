@@ -11,6 +11,7 @@ import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import java.util.Locale
 
 class GrafikPanenActivity : AppCompatActivity() {
 
@@ -26,39 +27,44 @@ class GrafikPanenActivity : AppCompatActivity() {
         toolbar.setNavigationOnClickListener { finish() }
 
         val barChart = findViewById<BarChart>(R.id.barChartPanen)
-        tvAkumulasi = findViewById<TextView>(R.id.tvAkumulasiPanen)
+        tvAkumulasi = findViewById(R.id.tvAkumulasiPanen)
 
-        // Contoh Data Hasil Panen (Ton)
-        val m1 = 0.8f
-        val m2 = 1.2f
-        val m3 = 1.0f
-        val m4 = 1.5f
+        // Ambil data panen yang diinput dari FormPerawatanActivity (awalnya kosong)
+        val riwayatPanen = LaporanStorage.daftarPanen
+        val p1 = riwayatPanen.getOrElse(0) { 0f }
+        val p2 = riwayatPanen.getOrElse(1) { 0f }
+        val p3 = riwayatPanen.getOrElse(2) { 0f }
+        val p4 = riwayatPanen.getOrElse(3) { 0f }
 
-        setupBarChart(barChart, m1, m2, m3, m4)
+        setupBarChart(barChart, p1, p2, p3, p4)
 
-        // Hitung total akumulasi
-        val total = m1 + m2 + m3 + m4
-        tvAkumulasi.text = "$total Ton (+12% Meningkat)"
+        val total = riwayatPanen.sum()
+        if (total == 0f) {
+            tvAkumulasi.text = "0.0 Ton (Belum ada data panen)"
+        } else {
+            val totalFormatted = String.format(Locale.getDefault(), "%.2f", total)
+            tvAkumulasi.text = "$totalFormatted Ton (${riwayatPanen.size}x Panen Tercatat)"
+        }
     }
 
-    private fun setupBarChart(barChart: BarChart, m1: Float, m2: Float, m3: Float, m4: Float) {
+    private fun setupBarChart(barChart: BarChart, p1: Float, p2: Float, p3: Float, p4: Float) {
         val entries = ArrayList<BarEntry>()
-        entries.add(BarEntry(0f, m1))
-        entries.add(BarEntry(1f, m2))
-        entries.add(BarEntry(2f, m3))
-        entries.add(BarEntry(3f, m4))
+        entries.add(BarEntry(0f, p1))
+        entries.add(BarEntry(1f, p2))
+        entries.add(BarEntry(2f, p3))
+        entries.add(BarEntry(3f, p4))
 
         val dataSet = BarDataSet(entries, "Hasil Panen")
 
-        // Gradasi warna hijau tema SawitMON
+        // Palet warna soft bertema alam/sawit
         dataSet.colors = listOf(
-            Color.parseColor("#1565C0"),
-            Color.parseColor("#1B5E20"),
-            Color.parseColor("#FF9800"),
-            Color.parseColor("#4CAF50")
+            Color.parseColor("#81C784"), // Soft Green
+            Color.parseColor("#80CBC4"), // Soft Teal
+            Color.parseColor("#FFE082"), // Soft Amber/Gold
+            Color.parseColor("#A5D6A7")  // Pastel Leaf Green
         )
-        dataSet.valueTextColor = Color.BLACK
-        dataSet.valueTextSize = 12f
+        dataSet.valueTextColor = Color.parseColor("#1B5E20")
+        dataSet.valueTextSize = 11f
 
         val barData = BarData(dataSet)
         barData.barWidth = 0.45f
@@ -66,20 +72,28 @@ class GrafikPanenActivity : AppCompatActivity() {
         barChart.data = barData
         barChart.description.isEnabled = false
         barChart.legend.isEnabled = false
-        barChart.animateY(1000)
+        barChart.setNoDataText("Belum ada data panen yang diinput")
+        barChart.animateY(800)
 
-        val labels = arrayOf("Minggu 1", "Minggu 2", "Minggu 3", "Minggu 4")
+        val labels = arrayOf("Panen 1", "Panen 2", "Panen 3", "Panen 4")
         val xAxis = barChart.xAxis
         xAxis.valueFormatter = IndexAxisValueFormatter(labels)
         xAxis.position = XAxis.XAxisPosition.BOTTOM
+        xAxis.granularity = 1f
+        xAxis.isGranularityEnabled = true
         xAxis.setDrawGridLines(false)
-        xAxis.textColor = Color.BLACK
+        xAxis.textColor = Color.parseColor("#333333")
         xAxis.textSize = 11f
 
         barChart.axisRight.isEnabled = false
         val yAxis = barChart.axisLeft
-        yAxis.textColor = Color.BLACK
+        yAxis.textColor = Color.parseColor("#333333")
         yAxis.axisMinimum = 0f
+        if (p1 == 0f && p2 == 0f && p3 == 0f && p4 == 0f) {
+            yAxis.axisMaximum = 2.0f
+        } else {
+            yAxis.resetAxisMaximum()
+        }
 
         barChart.invalidate()
     }

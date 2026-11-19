@@ -2,15 +2,21 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F5F5F5">
+    android:background="#F5F5F5"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <!-- Header Toolbar Form Perawatan -->
+    <!-- Header Toolbar Form Perawatan (Bisa diklik untuk kembali) -->
     <TextView
+        android:id="@+id/btnBackForm"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#1B5E20"
-        android:padding="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp"
         android:text="← Form Perawatan Kebun"
         android:textColor="#FFFFFF"
         android:textSize="18sp"
@@ -121,7 +127,7 @@
                 android:id="@+id/btnSimpan"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#E91E63"
+                android:backgroundTint="#1B5E20"
                 android:padding="12dp"
                 android:text="SIMPAN DATA LAPORAN"
                 android:textColor="#FFFFFF" />

@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F7F8"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,7 +16,10 @@
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbarGrafik"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
+            android:paddingTop="24dp"
+            android:paddingBottom="8dp"
             android:background="#1B5E20"
             app:navigationIcon="?attr/homeAsUpIndicator"
             app:title="Grafik Hasil Panen"
@@ -32,9 +36,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/white">
+                app:cardElevation="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -45,11 +49,11 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
                         android:text="Tren Produksi Panen (Ton)"
                         android:textColor="#1B5E20"
                         android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="16dp" />
+                        android:textStyle="bold" />
 
                     <!-- Component BarChart MPAndroidChart -->
                     <com.github.mikephil.charting.charts.BarChart
@@ -64,9 +68,9 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="#E8F5E9"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="#E8F5E9">
+                app:cardElevation="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -87,11 +91,11 @@
                         android:id="@+id/tvAkumulasiPanen"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="4.5 Ton (+12% Meningkat)"
+                        android:layout_marginTop="4dp"
+                        android:text="0.0 Ton (Belum ada data panen)"
                         android:textColor="#1B5E20"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:layout_marginTop="4dp" />
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
