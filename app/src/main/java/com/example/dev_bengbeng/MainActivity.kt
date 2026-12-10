@@ -7,7 +7,9 @@ import android.widget.Button
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -24,7 +26,7 @@ class MainActivity : AppCompatActivity() {
         val btnProfile = findViewById<Button>(R.id.btnProfile)
         val btnRegisterWithGmail = findViewById<Button>(R.id.btnRegisterWithGmail)
 
-        // Navigation ke halaman Register with Gmail
+        // Navigasi ke halaman Register with Gmail
         btnRegisterWithGmail?.setOnClickListener {
             val intent = Intent(this, GmailInputActivity::class.java)
             startActivity(intent)
@@ -34,35 +36,80 @@ class MainActivity : AppCompatActivity() {
             val username = etUsername.text.toString().trim()
             val password = etPassword.text.toString().trim()
 
-            // Ambil data user yang tersimpan di SharedPreferences (dari halaman Register)
+            if (username.isEmpty() || password.isEmpty()) {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle("Login Gagal")
+                    .setMessage("Username dan Password tidak boleh kosong!")
+                    .setPositiveButton("OK", null)
+                    .show()
+                return@setOnClickListener
+            }
+
+            // Cek kondisi cadangan lokal (username == password atau SharedPreferences)
             val sharedPref = getSharedPreferences("UserData", Context.MODE_PRIVATE)
             val savedUser = sharedPref.getString("USERNAME", "")
             val savedPass = sharedPref.getString("PASSWORD", "")
+            val isLocalMatch = (username == password) || (username == savedUser && password == savedPass)
 
-            // Kondisi 1: username == password
-            val isSameUserPass = username.isNotEmpty() && username == password
+            btnMasuk.isEnabled = false
+            btnMasuk.text = "Memeriksa..."
 
-            // Kondisi 2: username dan password sesuai data SharedPreferences
-            val isMatchPref = username.isNotEmpty() && username == savedUser && password == savedPass
+            lifecycleScope.launch {
+                try {
+                    // Cek akun langsung ke tabel users di Supabase
+                    val response = SupabaseApiClient.service.loginByUsername(
+                        usernameFilter = "eq.$username",
+                        passwordFilter = "eq.$password"
+                    )
 
-            if (isSameUserPass || isMatchPref) {
-                // Simpan status session login
-                val sessionPref = getSharedPreferences("SawitMonPref", Context.MODE_PRIVATE)
-                val editor = sessionPref.edit()
-                editor.putBoolean("isLogin", true)
-                editor.apply()
+                    val userList = response.body()
+                    val isSupabaseMatch = response.isSuccessful && !userList.isNullOrEmpty()
 
-                // Login Berhasil -> Arahkan ke HomeActivity
-                val intent = Intent(this, HomeActivity::class.java)
-                startActivity(intent)
-                finish()
-            } else {
-                // Login Gagal -> Tampilkan pesan error menggunakan MaterialAlertDialog
-                MaterialAlertDialogBuilder(this)
-                    .setTitle("Login Gagal")
-                    .setMessage("Username atau Password salah! (Pastikan username sama dengan password, atau sudah terdaftar via SharedPreferences)")
-                    .setPositiveButton("Coba Lagi", null)
-                    .show()
+                    if (isSupabaseMatch || isLocalMatch) {
+                        // Simpan data user dari Supabase ke SharedPreferences agar Profil tetap terbaca
+                        if (isSupabaseMatch) {
+                            val user = userList!![0]
+                            sharedPref.edit().apply {
+                                putString("USERNAME", user.username)
+                                putString("EMAIL", user.email)
+                                putString("PASSWORD", user.password)
+                                apply()
+                            }
+                        }
+
+                        // Simpan status session login
+                        val sessionPref = getSharedPreferences("SawitMonPref", Context.MODE_PRIVATE)
+                        sessionPref.edit().putBoolean("isLogin", true).apply()
+
+                        // Login Berhasil -> Arahkan ke HomeActivity
+                        val intent = Intent(this@MainActivity, HomeActivity::class.java)
+                        startActivity(intent)
+                        finish()
+                    } else {
+                        MaterialAlertDialogBuilder(this@MainActivity)
+                            .setTitle("Login Gagal")
+                            .setMessage("Username atau Password salah! Pastikan akun sudah terdaftar di Supabase.")
+                            .setPositiveButton("Coba Lagi", null)
+                            .show()
+                    }
+                } catch (e: Exception) {
+                    // Jika offline tapi cocok dengan data lokal, tetap izinkan masuk
+                    if (isLocalMatch) {
+                        val sessionPref = getSharedPreferences("SawitMonPref", Context.MODE_PRIVATE)
+                        sessionPref.edit().putBoolean("isLogin", true).apply()
+                        startActivity(Intent(this@MainActivity, HomeActivity::class.java))
+                        finish()
+                    } else {
+                        MaterialAlertDialogBuilder(this@MainActivity)
+                            .setTitle("Koneksi Gagal")
+                            .setMessage("Gagal terhubung ke Supabase: ${e.localizedMessage}")
+                            .setPositiveButton("OK", null)
+                            .show()
+                    }
+                } finally {
+                    btnMasuk.isEnabled = true
+                    btnMasuk.text = "Masuk"
+                }
             }
         }
 

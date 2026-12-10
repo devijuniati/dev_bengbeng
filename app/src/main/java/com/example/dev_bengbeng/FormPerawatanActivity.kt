@@ -8,6 +8,8 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Locale
 
@@ -18,7 +20,6 @@ object LaporanStorage {
         LaporanModel("Pemangkasan Pelepah", "Total: 120 Pokok", "10 Okt 2026")
     )
 
-    // Awalnya kosong, terisi otomatis saat input panen di Form Perawatan
     val daftarPanen = mutableListOf<Float>()
 }
 
@@ -36,19 +37,17 @@ class FormPerawatanActivity : AppCompatActivity() {
         val etCatatan = findViewById<EditText>(R.id.etCatatan)
         val btnSimpan = findViewById<Button>(R.id.btnSimpan)
 
-        // Tombol kembali di header
         btnBackForm.setOnClickListener {
             finish()
         }
 
-        // Memunculkan kalender DatePicker saat kolom tanggal diklik
         etTanggal.setOnClickListener {
             val calendar = Calendar.getInstance()
             val tahun = calendar.get(Calendar.YEAR)
             val bulan = calendar.get(Calendar.MONTH)
             val hari = calendar.get(Calendar.DAY_OF_MONTH)
 
-            val datePicker = DatePickerDialog(
+            DatePickerDialog(
                 this,
                 { _, selectedYear, selectedMonth, selectedDay ->
                     val tanggalTerpilih = String.format(
@@ -63,8 +62,7 @@ class FormPerawatanActivity : AppCompatActivity() {
                 tahun,
                 bulan,
                 hari
-            )
-            datePicker.show()
+            ).show()
         }
 
         btnSimpan.setOnClickListener {
@@ -85,21 +83,42 @@ class FormPerawatanActivity : AppCompatActivity() {
             if (catatanStr.isNotEmpty()) detailList.add(catatanStr)
             val detailFinal = detailList.joinToString(" • ").ifEmpty { "Kegiatan tercatat" }
 
-            // Masuk ke Riwayat Laporan
-            LaporanStorage.daftarLaporan.add(0, LaporanModel(jenisStr, detailFinal, tanggalStr))
-
-            // Jika kolom Hasil Panen (Ton) diisi > 0, masukkan ke data Grafik Panen
+            // Simpan lokal untuk Grafik Panen
             val nilaiPanen = inputPanenStr.toFloatOrNull() ?: 0f
             if (nilaiPanen > 0f) {
                 LaporanStorage.daftarPanen.add(nilaiPanen)
             }
 
-            Toast.makeText(this, "Data Laporan Berhasil Disimpan", Toast.LENGTH_SHORT).show()
+            btnSimpan.isEnabled = false
+            btnSimpan.text = "Menyimpan ke Supabase..."
 
-            val intent = Intent(this, GrafikPanenActivity::class.java)
-            startActivity(intent)
+            val noteBaru = NoteModel(
+                title = jenisStr,
+                content = "$detailFinal | Tgl: $tanggalStr"
+            )
 
-            finish()
+            lifecycleScope.launch {
+                try {
+                    val response = SupabaseApiClient.service.createNote(noteBaru)
+                    if (response.isSuccessful) {
+                        val savedNote = response.body()?.firstOrNull()
+                        LaporanStorage.daftarLaporan.add(
+                            0,
+                            LaporanModel(jenisStr, detailFinal, tanggalStr, savedNote?.id)
+                        )
+                        Toast.makeText(this@FormPerawatanActivity, "Berhasil disimpan ke Supabase!", Toast.LENGTH_SHORT).show()
+                        startActivity(Intent(this@FormPerawatanActivity, GrafikPanenActivity::class.java))
+                        finish()
+                    } else {
+                        Toast.makeText(this@FormPerawatanActivity, "Gagal simpan (${response.code()})", Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Toast.makeText(this@FormPerawatanActivity, "Error koneksi: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                } finally {
+                    btnSimpan.isEnabled = true
+                    btnSimpan.text = "Simpan Laporan"
+                }
+            }
         }
     }
 }

@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Izin Akses Internet untuk WebView -->
+    <!-- Izin Akses Internet untuk WebView & Supabase -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -75,6 +75,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".OnboardingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ForumKebunActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
