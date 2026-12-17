@@ -5,6 +5,13 @@
     <!-- Izin Akses Internet untuk WebView & Supabase -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Izin Kamera & Storage (Modul Pertemuan 14) -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -15,6 +22,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DEVBengBeng"
         android:usesCleartextTraffic="true">
+
+        <!-- FileProvider untuk Camera Capture (Modul Pertemuan 14) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <!-- SplashActivity sebagai Launcher Utama -->
         <activity
@@ -79,6 +97,12 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ForumKebunActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pertemuan 13 / 14: Camera Capture -->
+        <activity
+            android:name=".ThirteenthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

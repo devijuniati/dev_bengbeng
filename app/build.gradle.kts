@@ -27,6 +27,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    // Aktifkan ViewBinding untuk Pertemuan 14
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 dependencies {
@@ -47,6 +52,15 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
 
+    // ZXing untuk Generate QR Code (Pertemuan 14)
+    implementation("com.google.zxing:core:3.5.2")
+
+    // CameraX & ML Kit untuk Scan QR Code (Pertemuan 14)
+    implementation("androidx.camera:camera-camera2:1.3.3")
+    implementation("androidx.camera:camera-lifecycle:1.3.3")
+    implementation("androidx.camera:camera-view:1.3.3")
+    implementation("com.google.mlkit:barcode-scanning:17.2.0")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
@@ -56,3 +70,11 @@ dependencies {
 configurations.all {
     exclude(group = "androidx.annotation", module = "annotation-experimental")
 }
+
+
+
+
+
+
+
+

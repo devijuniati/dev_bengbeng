@@ -30,7 +30,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             startActivity(intent)
         }
 
-        // Diubah menjadi View & klik biasa agar langsung membuka ForumKebunActivity
         val btnWebEdukasi = view.findViewById<View>(R.id.btnWebEdukasi)
         btnWebEdukasi?.setOnClickListener {
             val intent = Intent(requireContext(), ForumKebunActivity::class.java)
@@ -42,5 +41,27 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val intent = Intent(requireContext(), GrafikPanenActivity::class.java)
             startActivity(intent)
         }
+
+        val btnPertemuan13 = view.findViewById<Button>(R.id.btnPertemuan13)
+        btnPertemuan13?.setOnClickListener {
+            val intent = Intent(requireContext(), ThirteenthActivity::class.java)
+            startActivity(intent)
+        }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

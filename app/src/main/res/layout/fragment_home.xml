@@ -180,7 +180,7 @@
                 android:id="@+id/cardGrafikPanen"
                 android:layout_width="match_parent"
                 android:layout_height="64dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
@@ -203,6 +203,20 @@
                         android:textStyle="bold" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
+
+            <!-- Button Scanner & QR Kebun (Modul Pertemuan 13/14) -->
+            <Button
+                android:id="@+id/btnPertemuan13"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#2E7D32"
+                android:text="🔍 SCANNER &amp; QR KEBUN"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="16dp" />
 
         </LinearLayout>
     </ScrollView>
